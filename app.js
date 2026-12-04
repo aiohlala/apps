@@ -17,6 +17,11 @@ const I18N = {
     filterGames: '遊戲娛樂',
     quickLauncherTag: 'Quick Launcher',
     quickLauncherTitle: '快速左右滑動選單',
+    swipeHint: '可拖曳或滑動瀏覽',
+    prevSlideLabel: '上一張應用卡片',
+    nextSlideLabel: '下一張應用卡片',
+    slidePosition: (n, total) => `第 ${n} 項，共 ${total} 項`,
+    markerGoTo: (n, title) => `跳至第 ${n} 項：${title}`,
     allAppsTag: 'All Applications',
     allAppsTitle: '全工具快速矩陣',
     showcaseTag: 'Detailed Showcase',
@@ -52,6 +57,11 @@ const I18N = {
     filterGames: 'Games',
     quickLauncherTag: 'Quick Launcher',
     quickLauncherTitle: 'Quick Swipe Deck',
+    swipeHint: 'Drag or swipe',
+    prevSlideLabel: 'Previous app card',
+    nextSlideLabel: 'Next app card',
+    slidePosition: (n, total) => `${n} of ${total}`,
+    markerGoTo: (n, title) => `Go to slide ${n}: ${title}`,
     allAppsTag: 'All Applications',
     allAppsTitle: 'App Matrix',
     showcaseTag: 'Detailed Showcase',
@@ -405,7 +415,7 @@ const APPS_DATA = [
     title: { zh: 'SideScreen 0.96" USB 副屏', en: 'SideScreen 0.96" USB Display' },
     category: 'tools',
     categoryName: { zh: '實用工具', en: 'Utilities' },
-    badge: { zh: '零原廠程式 • 跨 Win/macOS', en: 'Zero OEM Binary • Win/macOS' },
+    badge: { zh: '零原廠程式 • Win/macOS/Android', en: 'Zero OEM Binary • Win/macOS/Android' },
     iconText: '0.96',
     iconImage: 'assets/images/sidescreen-icon.png',
     iconEmoji: '🖥️',
@@ -424,7 +434,7 @@ const APPS_DATA = [
       zh: '完全以本機 Python 透過標準 USB CDC 序列埠直接驅動 WCH CH32x035 (1A86:FE0C) 0.96 吋彩色副屏，徹底棄用來源不明的原廠程式，且絕不寫入板載 SPI Flash。內建性能監控、台日美股與加密貨幣即時 K 線、動態氛圍小夜燈、GIF/影片電子相簿、4 種桌面時鐘與閃爍鬧鐘等六大模式，完整支援 Windows 與 macOS（含 AppleUSBCDC 60-byte 封包對齊與硬體觸控切頁旋轉）。',
       en: 'Pure local Python controller for WCH CH32x035 (1A86:FE0C) 0.96-inch USB color displays—zero vendor binaries and never touches onboard SPI Flash. Features 6 landscape/portrait modes: System Monitor, Stock & Crypto K-Lines (TW/JP/US/Binance), Dynamic Ambient & Night Lights, Photo/GIF/Video Album, 4 Clock Themes, and Flashing Alarms across Windows and macOS with capacitive touch controls.'
     },
-    techStack: ['Windows 10/11', 'macOS', 'Python / Pillow', 'USB CDC GRAM', 'K-Line & Telemetry', 'ADC 觸控感應'],
+    techStack: ['Windows 10/11', 'macOS', 'Android APK (~173KB)', 'USB CDC GRAM', 'K-Line & Telemetry', 'ADC 觸控感應'],
     highlights: {
       zh: [
         '零原廠執行檔，純本機 Python 安全控制，絕不寫入 SPI Flash',
@@ -463,6 +473,10 @@ const appCountBadge = document.getElementById('appCountBadge');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const prevSwipeBtn = document.getElementById('prevSwipeBtn');
 const nextSwipeBtn = document.getElementById('nextSwipeBtn');
+const edgePrevSwipeBtn = document.getElementById('edgePrevSwipeBtn');
+const edgeNextSwipeBtn = document.getElementById('edgeNextSwipeBtn');
+const swipeDeckMarkersEl = document.getElementById('swipeDeckMarkers');
+const swipeDeckStatusEl = document.getElementById('swipeDeckStatus');
 const emptyStateEl = document.getElementById('emptyState');
 const langZhBtn = document.getElementById('langZhBtn');
 const langEnBtn = document.getElementById('langEnBtn');
@@ -548,9 +562,15 @@ function updateStaticTexts() {
   if (swipeDeckSection) {
     const tag = swipeDeckSection.querySelector('.section-tagline');
     const title = swipeDeckSection.querySelector('.section-title');
+    const hintText = document.getElementById('swipeHintText');
     if (tag) tag.textContent = t.quickLauncherTag;
     if (title) title.textContent = t.quickLauncherTitle;
+    if (hintText) hintText.textContent = t.swipeHint;
   }
+  if (prevSwipeBtn) prevSwipeBtn.setAttribute('aria-label', t.prevSlideLabel);
+  if (nextSwipeBtn) nextSwipeBtn.setAttribute('aria-label', t.nextSlideLabel);
+  if (edgePrevSwipeBtn) edgePrevSwipeBtn.setAttribute('aria-label', t.prevSlideLabel);
+  if (edgeNextSwipeBtn) edgeNextSwipeBtn.setAttribute('aria-label', t.nextSlideLabel);
 
   const appGridSection = document.querySelector('.app-grid-section');
   if (appGridSection) {
@@ -663,8 +683,10 @@ function renderAll() {
   if (filtered.length === 0) {
     if (emptyStateEl) emptyStateEl.style.display = 'block';
     if (swipeDeckEl) swipeDeckEl.style.display = 'none';
+    if (swipeDeckMarkersEl) swipeDeckMarkersEl.innerHTML = '';
     if (appGridEl) appGridEl.innerHTML = '';
     if (showcaseListEl) showcaseListEl.innerHTML = '';
+    updateCarouselNavState();
     return;
   }
 
@@ -680,19 +702,20 @@ function renderAll() {
 function renderSwipeDeck(apps) {
   if (!swipeDeckEl) return;
   const t = I18N[currentLang];
+  const total = apps.length;
 
-  swipeDeckEl.innerHTML = apps.map((app) => {
+  swipeDeckEl.innerHTML = apps.map((app, idx) => {
     const isExternal = Boolean(app.url);
     const linkAttr = isExternal
-      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"`
-      : `href="javascript:void(0)" class="disabled-link"`;
+      ? `href="${app.url}" target="_blank" rel="noopener noreferrer" draggable="false"`
+      : `href="javascript:void(0)" class="disabled-link" draggable="false"`;
 
     const iconContent = app.iconImage
-      ? `<img src="${app.iconImage}" alt="${app.title[currentLang]} icon" class="swipe-icon-img" />`
+      ? `<img src="${app.iconImage}" alt="${app.title[currentLang]} icon" class="swipe-icon-img" draggable="false" />`
       : `<span class="swipe-icon-emoji">${app.iconEmoji || app.iconText}</span>`;
 
     return `
-      <div class="swipe-card" style="--card-gradient: ${app.gradient};" data-id="${app.id}">
+      <div class="swipe-card" role="group" aria-roledescription="slide" aria-label="${t.slidePosition(idx + 1, total)}" style="--card-gradient: ${app.gradient};" data-id="${app.id}" data-slide-index="${idx}">
         <div class="swipe-card-top">
           <div class="swipe-icon-wrap" style="background: ${app.gradient};">
             ${iconContent}
@@ -715,13 +738,38 @@ function renderSwipeDeck(apps) {
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
-          <button class="swipe-detail-btn" onclick="scrollToShowcase('${app.id}')" title="${t.detailsBtn}">
+          <button type="button" class="swipe-detail-btn" onclick="scrollToShowcase('${app.id}')" title="${t.detailsBtn}">
             ${t.detailsBtn}
           </button>
         </div>
       </div>
     `;
   }).join('');
+
+  // Render Pagination Markers
+  if (swipeDeckMarkersEl) {
+    if (total <= 1) {
+      swipeDeckMarkersEl.innerHTML = '';
+      swipeDeckMarkersEl.style.display = 'none';
+    } else {
+      swipeDeckMarkersEl.style.display = 'flex';
+      swipeDeckMarkersEl.innerHTML = apps.map((app, idx) => `
+        <button type="button" class="carousel-marker-btn" data-slide-index="${idx}" aria-label="${t.markerGoTo(idx + 1, app.title[currentLang])}"${idx === 0 ? ' aria-current="true"' : ''}>
+          <span class="carousel-marker-dot"></span>
+        </button>
+      `).join('');
+    }
+  }
+
+  // Reset scroll & sync state after re-render
+  swipeDeckEl.scrollLeft = 0;
+  swipeCarouselState.pendingIndex = null;
+  swipeCarouselState.activeIndex = 0;
+  swipeCarouselState.settledIndex = 0;
+  if (swipeDeckStatusEl) swipeDeckStatusEl.textContent = '';
+
+  setupScrollFadeFallback();
+  requestAnimationFrame(() => updateCarouselNavState());
 }
 
 // 2. Render Compact App Grid (Overview Matrix)
@@ -874,31 +922,332 @@ function setupEventListeners() {
   }
 }
 
-// Smooth Horizontal Swipe Carousel Controls
+// ==========================================================================
+// Smooth Horizontal Swipe Carousel Controls (Mouse Drag + Touch + Markers)
+// ==========================================================================
+const swipeCarouselState = {
+  activeIndex: 0,
+  settledIndex: 0,
+  pendingIndex: null,
+  fadeObserver: null
+};
+
+function getSwipeCards() {
+  return swipeDeckEl ? Array.from(swipeDeckEl.querySelectorAll('.swipe-card')) : [];
+}
+
+function getNearestSlideIndex(scrollLeftValue = swipeDeckEl ? swipeDeckEl.scrollLeft : 0) {
+  const cards = getSwipeCards();
+  if (!cards.length || !swipeDeckEl) return 0;
+
+  const trackStyle = getComputedStyle(swipeDeckEl);
+  const padLeft = parseFloat(trackStyle.paddingLeft) || 0;
+  const targetStart = scrollLeftValue + padLeft;
+
+  let nearestIdx = 0;
+  let minDistance = Infinity;
+  cards.forEach((card, idx) => {
+    const dist = Math.abs(card.offsetLeft - targetStart);
+    if (dist < minDistance) {
+      minDistance = dist;
+      nearestIdx = idx;
+    }
+  });
+  return nearestIdx;
+}
+
+function setActiveMarker(index) {
+  if (!swipeDeckMarkersEl) return;
+  const markers = swipeDeckMarkersEl.querySelectorAll('.carousel-marker-btn');
+  markers.forEach((btn, idx) => {
+    if (idx === index) {
+      btn.setAttribute('aria-current', 'true');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+  swipeCarouselState.activeIndex = index;
+}
+
+function updateCarouselNavState() {
+  if (!swipeDeckEl) return;
+  const maxScroll = Math.max(0, swipeDeckEl.scrollWidth - swipeDeckEl.clientWidth);
+  const hasOverflow = maxScroll > 4;
+  const atStart = !hasOverflow || swipeDeckEl.scrollLeft <= 2;
+  const atEnd = !hasOverflow || swipeDeckEl.scrollLeft >= maxScroll - 2;
+
+  const prevBtns = [prevSwipeBtn, edgePrevSwipeBtn].filter(Boolean);
+  const nextBtns = [nextSwipeBtn, edgeNextSwipeBtn].filter(Boolean);
+
+  // Redirect focus before disabling a focused prev/next button (WCAG focus retention)
+  if (atStart && prevSwipeBtn && document.activeElement === prevSwipeBtn && nextSwipeBtn && !atEnd) {
+    nextSwipeBtn.focus();
+  } else if (atEnd && nextSwipeBtn && document.activeElement === nextSwipeBtn && prevSwipeBtn && !atStart) {
+    prevSwipeBtn.focus();
+  }
+
+  prevBtns.forEach((btn) => { btn.disabled = atStart; });
+  nextBtns.forEach((btn) => { btn.disabled = atEnd; });
+}
+
+function scrollToSlide(index, { instant = false } = {}) {
+  const cards = getSwipeCards();
+  if (!cards.length || !swipeDeckEl) return;
+
+  const clampedIdx = Math.max(0, Math.min(index, cards.length - 1));
+  const targetCard = cards[clampedIdx];
+  const trackStyle = getComputedStyle(swipeDeckEl);
+  const padLeft = parseFloat(trackStyle.paddingLeft) || 0;
+  const maxScroll = Math.max(0, swipeDeckEl.scrollWidth - swipeDeckEl.clientWidth);
+  const targetLeft = Math.max(0, Math.min(targetCard.offsetLeft - padLeft, maxScroll));
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior = (instant || prefersReducedMotion) ? 'auto' : 'smooth';
+
+  swipeCarouselState.pendingIndex = clampedIdx;
+  setActiveMarker(clampedIdx);
+  swipeDeckEl.scrollTo({ left: targetLeft, behavior });
+}
+
+function setupScrollFadeFallback() {
+  if (!swipeDeckEl) return;
+  if (swipeCarouselState.fadeObserver) {
+    swipeCarouselState.fadeObserver.disconnect();
+    swipeCarouselState.fadeObserver = null;
+  }
+
+  // Only needed when CSS scroll-driven animations are unsupported
+  if (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()')) {
+    swipeDeckEl.classList.remove('more-start', 'more-end');
+    return;
+  }
+
+  const first = swipeDeckEl.firstElementChild;
+  const last = swipeDeckEl.lastElementChild;
+  if (!first || !last || first === last) {
+    swipeDeckEl.classList.remove('more-start', 'more-end');
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, intersectionRatio } of entries) {
+      if (target === first) {
+        swipeDeckEl.classList.toggle('more-start', intersectionRatio < 1);
+      }
+      if (target === last) {
+        swipeDeckEl.classList.toggle('more-end', intersectionRatio < 1);
+      }
+    }
+  }, { root: swipeDeckEl, threshold: 1, rootMargin: '1px' });
+
+  observer.observe(first);
+  observer.observe(last);
+  swipeCarouselState.fadeObserver = observer;
+}
+
 function setupSwipeControls() {
   if (!swipeDeckEl) return;
 
-  if (prevSwipeBtn) {
-    prevSwipeBtn.addEventListener('click', () => {
-      const cardWidth = swipeDeckEl.querySelector('.swipe-card')?.offsetWidth || 300;
-      swipeDeckEl.scrollBy({ left: -cardWidth * 1.1, behavior: 'smooth' });
+  const stepSlide = (delta) => {
+    const cards = getSwipeCards();
+    if (!cards.length) return;
+    const baseIdx = swipeCarouselState.pendingIndex !== null
+      ? swipeCarouselState.pendingIndex
+      : getNearestSlideIndex();
+    scrollToSlide(baseIdx + delta);
+  };
+
+  if (prevSwipeBtn) prevSwipeBtn.addEventListener('click', () => stepSlide(-1));
+  if (nextSwipeBtn) nextSwipeBtn.addEventListener('click', () => stepSlide(1));
+  if (edgePrevSwipeBtn) edgePrevSwipeBtn.addEventListener('click', () => stepSlide(-1));
+  if (edgeNextSwipeBtn) edgeNextSwipeBtn.addEventListener('click', () => stepSlide(1));
+
+  // Marker button clicks (delegated)
+  if (swipeDeckMarkersEl) {
+    swipeDeckMarkersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.carousel-marker-btn');
+      if (!btn) return;
+      const idx = Number(btn.dataset.slideIndex);
+      if (!Number.isNaN(idx)) {
+        scrollToSlide(idx);
+      }
     });
   }
 
-  if (nextSwipeBtn) {
-    nextSwipeBtn.addEventListener('click', () => {
-      const cardWidth = swipeDeckEl.querySelector('.swipe-card')?.offsetWidth || 300;
-      swipeDeckEl.scrollBy({ left: cardWidth * 1.1, behavior: 'smooth' });
-    });
-  }
+  // Keyboard navigation when the track itself has focus
+  swipeDeckEl.addEventListener('keydown', (e) => {
+    if (e.target !== swipeDeckEl) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepSlide(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepSlide(1);
+    }
+  });
 
-  // Allow horizontal scroll via mouse wheel
-  swipeDeckEl.addEventListener('wheel', (e) => {
-    if (e.deltaY !== 0 && Math.abs(e.deltaX) < 10) {
-      if (Math.abs(e.deltaY) > 20) {
-        swipeDeckEl.scrollLeft += e.deltaY;
+  // ------------------------------------------------------------------------
+  // Desktop Mouse Drag-to-Scroll (leaves touch/pen to native scroll physics)
+  // ------------------------------------------------------------------------
+  let isPointerDown = false;
+  let isDragging = false;
+  let activePointerId = null;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let velocity = 0; // px per ms
+  let suppressClickUntil = 0;
+
+  // Prevent native ghost-dragging of links/images inside the carousel
+  swipeDeckEl.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+  });
+
+  swipeDeckEl.addEventListener('pointerdown', (e) => {
+    // Only intercept primary mouse button; let touch & pen use native scrolling
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+
+    isPointerDown = true;
+    isDragging = false;
+    activePointerId = e.pointerId;
+    startX = e.clientX;
+    lastX = e.clientX;
+    lastTime = performance.now();
+    velocity = 0;
+    startScrollLeft = swipeDeckEl.scrollLeft;
+  });
+
+  swipeDeckEl.addEventListener('pointermove', (e) => {
+    if (!isPointerDown || e.pointerId !== activePointerId) return;
+
+    const dx = e.clientX - startX;
+    if (!isDragging && Math.abs(dx) > 6) {
+      isDragging = true;
+      swipeCarouselState.pendingIndex = null;
+      swipeDeckEl.classList.add('is-dragging');
+      try {
+        swipeDeckEl.setPointerCapture(e.pointerId);
+      } catch (_) {
+        // Ignore if pointer capture is unavailable
       }
     }
+
+    if (!isDragging) return;
+    e.preventDefault();
+
+    const now = performance.now();
+    const dt = Math.max(now - lastTime, 1);
+    const instantVelocity = (e.clientX - lastX) / dt;
+    velocity = 0.65 * velocity + 0.35 * instantVelocity;
+    lastX = e.clientX;
+    lastTime = now;
+
+    swipeDeckEl.scrollLeft = startScrollLeft - dx;
+  });
+
+  const endMouseDrag = (e) => {
+    if (!isPointerDown || (e && e.pointerId !== activePointerId)) return;
+    isPointerDown = false;
+
+    if (isDragging) {
+      isDragging = false;
+      suppressClickUntil = performance.now() + 260;
+
+      if (activePointerId !== null) {
+        try {
+          if (swipeDeckEl.hasPointerCapture(activePointerId)) {
+            swipeDeckEl.releasePointerCapture(activePointerId);
+          }
+        } catch (_) {
+          // Ignore
+        }
+      }
+
+      // Compute momentum-assisted target card
+      const projectedLeft = swipeDeckEl.scrollLeft - velocity * 140;
+      const targetIdx = getNearestSlideIndex(projectedLeft);
+
+      swipeDeckEl.classList.remove('is-dragging');
+      scrollToSlide(targetIdx);
+    }
+
+    activePointerId = null;
+  };
+
+  swipeDeckEl.addEventListener('pointerup', endMouseDrag);
+  swipeDeckEl.addEventListener('pointercancel', endMouseDrag);
+
+  // Suppress accidental link/button activation immediately after a mouse drag
+  swipeDeckEl.addEventListener('click', (e) => {
+    if (performance.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // ------------------------------------------------------------------------
+  // Live Marker Sync (rAF throttled) & Settled State Updates (scrollend)
+  // ------------------------------------------------------------------------
+  let scrollRafId = null;
+  let scrollEndFallbackTimer = null;
+  const supportsScrollEnd = 'onscrollend' in window;
+
+  const handleScrollSettled = () => {
+    const cards = getSwipeCards();
+    let settledIdx = getNearestSlideIndex();
+
+    if (swipeCarouselState.pendingIndex !== null && cards[swipeCarouselState.pendingIndex]) {
+      const trackStyle = getComputedStyle(swipeDeckEl);
+      const padLeft = parseFloat(trackStyle.paddingLeft) || 0;
+      const maxScroll = Math.max(0, swipeDeckEl.scrollWidth - swipeDeckEl.clientWidth);
+      const pendingLeft = Math.max(0, Math.min(cards[swipeCarouselState.pendingIndex].offsetLeft - padLeft, maxScroll));
+      if (Math.abs(swipeDeckEl.scrollLeft - pendingLeft) <= 4) {
+        settledIdx = swipeCarouselState.pendingIndex;
+      }
+    }
+
+    swipeCarouselState.pendingIndex = null;
+
+    if (settledIdx !== swipeCarouselState.activeIndex) {
+      setActiveMarker(settledIdx);
+    }
+    updateCarouselNavState();
+
+    if (settledIdx !== swipeCarouselState.settledIndex && cards.length > 0) {
+      swipeCarouselState.settledIndex = settledIdx;
+      if (swipeDeckStatusEl) {
+        swipeDeckStatusEl.textContent = I18N[currentLang].slidePosition(settledIdx + 1, cards.length);
+      }
+    }
+  };
+
+  swipeDeckEl.addEventListener('scroll', () => {
+    if (!scrollRafId) {
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = null;
+        if (swipeCarouselState.pendingIndex === null) {
+          const nearest = getNearestSlideIndex();
+          if (nearest !== swipeCarouselState.activeIndex) {
+            setActiveMarker(nearest);
+          }
+        }
+        updateCarouselNavState();
+      });
+    }
+
+    if (!supportsScrollEnd) {
+      clearTimeout(scrollEndFallbackTimer);
+      scrollEndFallbackTimer = setTimeout(handleScrollSettled, 140);
+    }
+  }, { passive: true });
+
+  if (supportsScrollEnd) {
+    swipeDeckEl.addEventListener('scrollend', handleScrollSettled);
+  }
+
+  window.addEventListener('resize', () => {
+    updateCarouselNavState();
   }, { passive: true });
 }
 
