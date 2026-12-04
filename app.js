@@ -399,6 +399,51 @@ const APPS_DATA = [
       ]
     },
     privacyBadge: { zh: '100% 離線本機運作 • 零付費蓋板與廣告', en: '100% Offline • Zero Paywall & Ads' }
+  },
+  {
+    id: 'sidescreen',
+    title: { zh: 'SideScreen 0.96" USB 副屏', en: 'SideScreen 0.96" USB Display' },
+    category: 'tools',
+    categoryName: { zh: '實用工具', en: 'Utilities' },
+    badge: { zh: '零原廠程式 • 跨 Win/macOS', en: 'Zero OEM Binary • Win/macOS' },
+    iconText: '0.96',
+    iconImage: 'assets/images/sidescreen-icon.png',
+    iconEmoji: '🖥️',
+    previewImage: 'assets/images/sidescreen.jpg',
+    gradient: 'linear-gradient(135deg, #56B4FF 0%, #8B7CFF 55%, #42C6A0 100%)',
+    url: 'https://aiohlala.github.io/SideScreen/',
+    status: 'online',
+    statusText: { zh: '官網發布中', en: 'Live Showcase' },
+    statusClass: 'status-online',
+    actionText: { zh: '前往官網與下載', en: 'Visit Website & Download' },
+    shortDesc: {
+      zh: '專為 0.96 吋 USB 彩色副屏打造的日系果凍風控制台。零原廠執行檔、僅寫入螢幕 GRAM，支援效能監控、台日美股/幣價 K 線、動態氛圍與電子相簿。',
+      en: 'Japanese jelly-style controller for 0.96" USB color mini displays. Zero vendor binaries, volatile GRAM-only rendering, live stock/crypto K-lines, system telemetry & photo albums.'
+    },
+    longDesc: {
+      zh: '完全以本機 Python 透過標準 USB CDC 序列埠直接驅動 WCH CH32x035 (1A86:FE0C) 0.96 吋彩色副屏，徹底棄用來源不明的原廠程式，且絕不寫入板載 SPI Flash。內建性能監控、台日美股與加密貨幣即時 K 線、動態氛圍小夜燈、GIF/影片電子相簿、4 種桌面時鐘與閃爍鬧鐘等六大模式，完整支援 Windows 與 macOS（含 AppleUSBCDC 60-byte 封包對齊與硬體觸控切頁旋轉）。',
+      en: 'Pure local Python controller for WCH CH32x035 (1A86:FE0C) 0.96-inch USB color displays—zero vendor binaries and never touches onboard SPI Flash. Features 6 landscape/portrait modes: System Monitor, Stock & Crypto K-Lines (TW/JP/US/Binance), Dynamic Ambient & Night Lights, Photo/GIF/Video Album, 4 Clock Themes, and Flashing Alarms across Windows and macOS with capacitive touch controls.'
+    },
+    techStack: ['Windows 10/11', 'macOS', 'Python / Pillow', 'USB CDC GRAM', 'K-Line & Telemetry', 'ADC 觸控感應'],
+    highlights: {
+      zh: [
+        '零原廠執行檔，純本機 Python 安全控制，絕不寫入 SPI Flash',
+        '六大模式完整支援 160×80 橫向與 80×160 直立雙版面',
+        '台股 (.TW)、日股 (.T)、美股與加密貨幣 8 週期即時 K 線圖',
+        '匯入 GIF / MP4 / MOV 保留原始比例，自由切換滿版與原比例',
+        '支援硬體右側觸控感應：輕觸切頁、雙擊上頁、長按旋轉方向',
+        '完整適配 Windows 免安裝版與 macOS Apple Silicon / Intel'
+      ],
+      en: [
+        'Zero OEM binaries — pure local Python, volatile GRAM-only writes',
+        '6 modes supporting both 160×80 landscape and 80×160 portrait layouts',
+        'Live TW / JP / US stock & Binance crypto K-line charts (8 timeframes)',
+        'Import photos, GIFs & videos preserving original aspect ratio',
+        'Capacitive bezel touch: tap next, double-tap prev, long-press rotate',
+        'Full support for Windows portable bundle and macOS (Apple Silicon / Intel)'
+      ]
+    },
+    privacyBadge: { zh: '零原廠執行檔 • 僅寫入揮發性 GRAM', en: 'Zero OEM Binary • Volatile GRAM Only' }
   }
 ];
 
@@ -444,7 +489,7 @@ function initLanguage() {
   updateLangButtons();
 }
 
-window.setLanguage = function(lang) {
+window.setLanguage = function (lang) {
   if (lang !== 'zh' && lang !== 'en') return;
   currentLang = lang;
   localStorage.setItem('ohlala_lang', lang);
@@ -577,7 +622,7 @@ function updateStaticTexts() {
 function initTheme() {
   const savedTheme = localStorage.getItem('ohlala_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
+
   if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
     document.documentElement.setAttribute('data-theme', 'dark');
   } else {
@@ -614,7 +659,7 @@ function getFilteredApps() {
 
 function renderAll() {
   const filtered = getFilteredApps();
-  
+
   if (filtered.length === 0) {
     if (emptyStateEl) emptyStateEl.style.display = 'block';
     if (swipeDeckEl) swipeDeckEl.style.display = 'none';
@@ -638,11 +683,11 @@ function renderSwipeDeck(apps) {
 
   swipeDeckEl.innerHTML = apps.map((app) => {
     const isExternal = Boolean(app.url);
-    const linkAttr = isExternal 
-      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"` 
+    const linkAttr = isExternal
+      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"`
       : `href="javascript:void(0)" class="disabled-link"`;
 
-    const iconContent = app.iconImage 
+    const iconContent = app.iconImage
       ? `<img src="${app.iconImage}" alt="${app.title[currentLang]} icon" class="swipe-icon-img" />`
       : `<span class="swipe-icon-emoji">${app.iconEmoji || app.iconText}</span>`;
 
@@ -684,11 +729,11 @@ function renderAppGrid(apps) {
   if (!appGridEl) return;
   appGridEl.innerHTML = apps.map(app => {
     const isExternal = Boolean(app.url);
-    const linkAttr = isExternal 
-      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"` 
+    const linkAttr = isExternal
+      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"`
       : `href="javascript:void(0)" class="disabled-link"`;
 
-    const iconContent = app.iconImage 
+    const iconContent = app.iconImage
       ? `<img src="${app.iconImage}" alt="${app.title[currentLang]} icon" class="grid-icon-img" />`
       : `<span class="grid-icon-emoji">${app.iconEmoji || app.iconText}</span>`;
 
@@ -722,8 +767,8 @@ function renderShowcase(apps) {
 
   showcaseListEl.innerHTML = apps.map(app => {
     const isExternal = Boolean(app.url);
-    const linkAttr = isExternal 
-      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"` 
+    const linkAttr = isExternal
+      ? `href="${app.url}" target="_blank" rel="noopener noreferrer"`
       : `href="javascript:void(0)" class="disabled-link"`;
 
     const techBadges = app.techStack.map(tech => `<span class="tech-pill">${tech}</span>`).join('');
@@ -858,7 +903,7 @@ function setupSwipeControls() {
 }
 
 // Scroll into Showcase Card from Quick Launch Deck
-window.scrollToShowcase = function(id) {
+window.scrollToShowcase = function (id) {
   const target = document.getElementById(`showcase-${id}`);
   if (target) {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -894,8 +939,8 @@ function setupPWA() {
   const iosModalCloseBtn = document.getElementById('iosModalCloseBtn');
 
   // Check if running in standalone mode (already installed as PWA or saved to homescreen)
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
-                       window.navigator.standalone === true;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
 
   if (isStandalone) {
     if (pwaInstallBtn) pwaInstallBtn.style.display = 'none';

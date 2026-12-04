@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ohlala-apps-v3';
+const CACHE_NAME = 'ohlala-apps-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
