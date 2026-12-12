@@ -339,7 +339,7 @@ const APPS_DATA = [
     title: { zh: 'MINE 檔案管理程式', en: 'MINE File Manager' },
     category: 'tools',
     categoryName: { zh: '實用工具', en: 'Utilities' },
-    badge: { zh: '無限制多視窗 • MDIE 傳承', en: 'Unlimited MDI • Gesture-Driven' },
+    badge: { zh: '多視窗手勢 • 內建修圖剪輯', en: 'Multi-Window • Crop & Trim' },
     iconText: 'MINE',
     iconImage: null,
     iconEmoji: '🗂️',
@@ -351,19 +351,33 @@ const APPS_DATA = [
     statusClass: 'status-online',
     actionText: { zh: '前往官網與下載', en: 'Visit Website & Download' },
     shortDesc: {
-      zh: '致敬經典 MDIE 的新世代極輕量檔案總管。支援滑鼠手勢、無限制多視窗自由並排，全面改良舊世代架構缺陷並深度適配現代作業系統。',
-      en: 'Modern successor to classic MDIE. Ultra-lightweight MDI file manager with mouse gestures, unlimited window tiling, and modern 64-bit OS adaptation.'
+      zh: '僅約 3.2～3.4 MB 的純 Rust 新世代多視窗檔案總管。支援超多視窗自由排列、滑鼠右鍵手勢、預覽區即時圖片裁切／塗抹抹除／克隆圖章、HEIC 批次轉檔及影片快速剪輯與 A-B 循環。',
+      en: 'Ultra-lightweight (~3.2–3.4 MB) pure-Rust multi-window file explorer with right-click gestures, live preview image crop/inpaint/clone stamp, batch HEIC conversion, and lossless video trim & A-B loop.'
     },
     longDesc: {
-      zh: '致敬日本經典檔案管理神器 MDIE（Multiple Document Interface Explorer），以 2026 年現代純 Rust 記憶體安全架構與硬體加速渲染引擎重新打造。完整重現滑鼠右鍵手勢軌跡操作、無限制 MDI 子視窗並排與八方向邊框自由縮放，並支援本機電腦磁碟容量總覽、縮圖/清單/詳細資料等多樣檢視模式、拖曳調整欄位順序、字體與縮圖即時縮放及右鍵系統內容（Properties）。單一執行檔小於 10 MB、日常多視窗運作記憶體僅佔約 30–60 MB。全面改良舊世代架構在現代作業系統下的相容性與閃退無回應缺陷，導入非同步非阻塞式 I/O 執行緒池、沙盒隔離防護、高解析度 4K DPI 自適應渲染與一鍵深淺色主題切換，完美支援 Windows 10/11 與 macOS (Apple Silicon)。',
-      en: 'A modern successor to classic MDIE built from the ground up in pure Rust with GPU-accelerated rendering. Combines iconic right-click mouse gestures, unlimited MDI child window tiling, 8-way border resizing, This PC drive capacity overview, Thumbnails/List/Details view modes with live thumbnail & font sliders, draggable columns, and native Properties dialogs in a < 10 MB standalone executable (~30–60 MB RAM). Resolves legacy compatibility and stability bottlenecks through an asynchronous non-blocking I/O engine, thread-isolated sandboxing, High-DPI 4K scaling, and instant dark/light theme switching across Windows 10/11 and macOS.'
+      zh: '以現代純 Rust 記憶體安全架構與 GPU 硬體加速渲染打造的新世代全能檔案管理與輕量多媒體工作台，單一綠色免安裝程式僅約 3.2～3.4 MB。支援無限制開啟子視窗，一鍵切換左右並排、上下並排、智慧網格、重疊層疊與自由拖放八方向縮放，搭配可自訂的滑鼠右鍵手勢軌跡、滾輪瞬跳首尾與跨視窗拖曳搬移，多資料夾同步整理效率倍增。右側預覽窗格更直接整合實用的即時編修能力：看圖時可進行互動式裁切（多比例預設）、塗抹標記智慧抹除（Telea 演算法）與柔邊克隆圖章修補，另存前還可自由調整 JPG 壓縮率與尺寸縮放比例；同時支援 iPhone HEIC 零卡頓預覽及單選／批次轉存 JPG/PNG。預覽影片時則會自動顯示原始解析度，並提供重複播放、A-B 區間循環、無損快速秒剪（亦支援精準重編）以及一鍵另存目前影格。完整適配 Windows 10/11（含手機 USB MTP 直連與原生「打開檔案的應用程式」選單）、macOS (Apple Silicon) 與 Linux。',
+      en: 'A next-generation all-in-one multi-window file explorer and lightweight media workbench built in pure Rust with GPU acceleration in a tiny ~3.2–3.4 MB portable footprint. Open unlimited child windows with instant Side-by-Side, Stacked, Smart Grid, Cascade, and Free Drag/8-way resize layouts, paired with customizable right-click mouse gestures and cross-pane drag-and-drop. Its built-in sandboxed Preview Pane goes far beyond browsing: interactively crop images with aspect presets, remove watermarks or blemishes via Brush Mask Telea inpainting and feathered Clone Stamp, configure JPEG quality and resize scale before saving, and batch-convert Apple HEIC/HEIF photos to JPG or PNG. For video assets, MINE displays original resolution and offers native hardware playback, full Loop / A-B segment repeat, instant lossless clip trimming (or accurate re-encode), and one-click Save Current Frame snapshots. Fully native across Windows 10/11 (including USB MTP phone browsing & native Open With menus), macOS Apple Silicon, and Linux.'
     },
-    techStack: ['Rust 2021', 'GPU Accelerated UI', 'Async Non-Blocking I/O', 'Multi-Window MDI', 'Mouse Gestures', 'Cross-Platform 64-bit'],
+    techStack: ['Rust 2021 (~3.4MB)', 'Unlimited MDI & Gestures', 'Inpaint & Clone Stamp', 'Image Crop & HEIC Batch', 'Video Trim & A-B Loop', 'Win / macOS / Linux'],
     highlights: {
-      zh: ['無限制多視窗並排與邊框自由縮放', 'MDIE 經典滑鼠右鍵手勢與滾輪跳轉', '本機電腦磁碟容量總覽與多種檢視/縮圖拉條', '非同步 I/O、沙盒隔離防崩潰與右鍵系統內容', '多執行緒極速平行索引與可拖曳自訂欄位', '小於 10 MB 綠色免安裝與深淺色主題切換'],
-      en: ['Unlimited MDI window tiling & 8-way resize', 'MDIE classic mouse gestures & wheel jump', 'This PC drive capacity & Thumbnails/List/Details views', 'Async non-blocking I/O & native Properties dialog', 'Multi-threaded parallel search & draggable columns', '< 10 MB portable binary & instant dark/light themes']
+      zh: [
+        '超多視窗自由排列（並排／網格／層疊／自由縮放）＋可自訂滑鼠手勢',
+        '預覽窗格即時圖片裁切、塗抹標記智慧抹除、克隆圖章與壓縮／縮放存檔',
+        'iPhone HEIC 縮圖預覽＋右鍵單選／批次轉存 JPG／高壓縮 PNG',
+        '影片預覽顯示原始解析度、重複／A-B 循環、秒級無損剪輯與另存影格',
+        '多核心平行檢索（支援內文搜尋）＋ Windows 手機 USB (MTP)／SMB 整合',
+        '約 3.2～3.4 MB 綠色免安裝，支援 Windows 10/11、macOS 與 Linux'
+      ],
+      en: [
+        'Unlimited multi-window layouts (Tile/Grid/Cascade/Free) & mouse gestures',
+        'Preview image Crop, Brush Inpaint Erase, Clone Stamp & Quality/Scale export',
+        'Native HEIC preview & right-click single/batch convert to JPG/PNG',
+        'Video native resolution, Loop / A-B repeat, lossless clip trim & Save Frame',
+        'Multi-core search + Windows USB phone (MTP) & SMB network share integration',
+        '~3.2–3.4 MB zero-bloat portable binary for Windows, macOS & Linux'
+      ]
     },
-    privacyBadge: { zh: '100% 本機端檔案管理 • 零外部雲端傳輸', en: '100% Local File Management • Zero Cloud Upload' }
+    privacyBadge: { zh: '100% 本機離線運算與檔案管理 • 零外部雲端傳輸', en: '100% Offline On-Device Processing • Zero Cloud Upload' }
   },
   {
     id: 'cyberzero',
