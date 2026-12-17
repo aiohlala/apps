@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-TW" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Ohlala Apps | 實用工具與獨立專案集合</title>
-  <meta name="description" content="Ohlala Apps - 個人獨立開發的 Web 應用與 Android 原生 App 集合。主打 100% 隱私本機運算、P2P 直傳、Google MediaPipe AI 影像處理、極限音量微調、純淨 QR Code 掃描器與 100% 離線 PDF 密碼安全清除。" />
-  <meta name="keywords" content="Ohlala Apps, Web 應用, Android App, QR Code 掃描器, P2P 互傳, AI 去背, 浮水印去除, FineVolume, PDF解鎖, PDF密碼清除, PDF Unlocker, 作品集" />
+  <meta name="description"
+    content="Ohlala Apps - 個人獨立開發的 Web 應用與 Android 原生 App 集合。主打 100% 隱私本機運算、P2P 直傳、Google MediaPipe AI 影像處理、極限音量微調、純淨 QR Code 掃描器與 100% 離線 PDF 密碼安全清除。" />
+  <meta name="keywords"
+    content="Ohlala Apps, Web 應用, Android App, QR Code 掃描器, P2P 互傳, AI 去背, 浮水印去除, FineVolume, PDF解鎖, PDF密碼清除, PDF Unlocker, 作品集" />
   <meta name="author" content="Ohlala" />
 
   <!-- Open Graph / Meta -->
@@ -32,11 +35,14 @@
   <!-- Google Fonts: Plus Jakarta Sans & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
+
 <body>
 
   <!-- Sticky Top Header -->
@@ -58,7 +64,8 @@
 
         <!-- PWA Install App Button -->
         <button class="pwa-install-btn" id="pwaInstallBtn" aria-label="安裝至手機主畫面" title="安裝為 App" style="display: none;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -69,7 +76,8 @@
         <!-- Theme Toggle Button -->
         <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="切換深淺色主題" title="切換深淺色主題">
           <!-- Sun Icon (shown in dark mode) -->
-          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -81,7 +89,8 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
           <!-- Moon Icon (shown in light mode) -->
-          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -103,19 +112,16 @@
       <!-- Search & Filter Controls -->
       <div class="filter-search-container">
         <div class="search-bar-wrap">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input 
-            type="text" 
-            id="searchInput" 
-            class="search-input" 
-            placeholder="快速搜尋 App 名稱、關鍵字或技術（例如：互傳, 去背, 音量）..." 
-            autocomplete="off"
-          />
+          <input type="text" id="searchInput" class="search-input" placeholder="快速搜尋 App 名稱、關鍵字或技術（例如：互傳, 去背, 音量）..."
+            autocomplete="off" />
           <button class="clear-search-btn" id="clearSearchBtn" aria-label="清除搜尋">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -139,29 +145,62 @@
     </div>
 
     <!-- 1. Quick Swipe Deck (Horizontal Swipe Carousel for Mobile & Instant Launch) -->
-    <section class="swipe-deck-section" aria-label="快速啟動輪播">
-      <div class="section-header-row">
+    <section class="swipe-deck-section" aria-roledescription="carousel" aria-label="快速啟動輪播">
+      <div class="section-header-row swipe-header-row">
         <div>
           <div class="section-tagline">Quick Launcher</div>
-          <h2 class="section-title">快速左右滑動選單</h2>
+          <div class="section-title-group">
+            <h2 class="section-title">快速左右滑動選單</h2>
+            <span class="swipe-hint-pill" id="swipeHintPill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 7 3 12 8 17"></polyline>
+                <polyline points="16 7 21 12 16 17"></polyline>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+              </svg>
+              <span id="swipeHintText">可拖曳或滑動瀏覽</span>
+            </span>
+          </div>
         </div>
-        <div class="carousel-nav-btns" aria-hidden="true">
-          <button class="carousel-btn" id="prevSwipeBtn" title="往左滑動" aria-label="往左滑動">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="carousel-nav-btns">
+          <button type="button" class="carousel-btn" id="prevSwipeBtn" title="往左滑動" aria-label="上一張應用卡片">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
-          <button class="carousel-btn" id="nextSwipeBtn" title="往右滑動" aria-label="往右滑動">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="carousel-btn" id="nextSwipeBtn" title="往右滑動" aria-label="下一張應用卡片">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
         </div>
       </div>
 
-      <div id="swipeDeck" class="swipe-deck-container">
-        <!-- Rendered by app.js -->
+      <div class="swipe-deck-stage">
+        <div class="swipe-edge-controls">
+          <button type="button" class="swipe-edge-btn swipe-edge-prev" id="edgePrevSwipeBtn" aria-label="往左滑動" tabindex="-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="swipe-edge-btn swipe-edge-next" id="edgeNextSwipeBtn" aria-label="往右滑動" tabindex="-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div id="swipeDeck" class="swipe-deck-container" tabindex="0" role="group" aria-label="應用卡片列表">
+          <!-- Rendered by app.js -->
+        </div>
       </div>
+
+      <p id="swipeDeckStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+      <nav id="swipeDeckMarkers" class="carousel-markers" aria-label="選擇應用卡片"></nav>
     </section>
 
     <!-- 2. Compact Grid View (Overview Matrix) -->
@@ -231,7 +270,13 @@
       <div class="ios-steps">
         <div class="ios-step-item">
           <span class="ios-step-num">1</span>
-          <span id="iosStep1">點擊 Safari 底部的「分享」按鈕 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; display: inline;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg></span>
+          <span id="iosStep1">點擊 Safari 底部的「分享」按鈕 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="vertical-align: -3px; display: inline;">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg></span>
         </div>
         <div class="ios-step-item">
           <span class="ios-step-num">2</span>
@@ -247,6 +292,7 @@
   </div>
 
   <!-- Application Logic -->
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
+
 </html>

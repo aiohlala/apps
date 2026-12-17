@@ -468,6 +468,47 @@ const APPS_DATA = [
       ]
     },
     privacyBadge: { zh: '零原廠執行檔 • 僅寫入揮發性 GRAM', en: 'Zero OEM Binary • Volatile GRAM Only' }
+  },
+  {
+    id: 'aero-valkyrie',
+    title: { zh: '蒼穹之翼 Aero Valkyrie', en: 'Aero Valkyrie' },
+    category: 'games',
+    categoryName: { zh: '遊戲娛樂', en: 'Games' },
+    badge: { zh: '直向彈幕射擊 • 4 戰機與駕駛員', en: 'Vertical Shmup • 4 Fighters & Pilots' },
+    iconText: 'AERO',
+    iconImage: 'assets/images/aero-valkyrie-icon.png',
+    iconEmoji: '✈️',
+    previewImage: 'assets/images/aero-valkyrie.jpg',
+    gradient: 'linear-gradient(135deg, #0EA5E9 0%, #6366F1 55%, #F43F5E 100%)',
+    url: 'https://aero-valkyrie.pages.dev/',
+    status: 'online',
+    statusText: { zh: '已上線', en: 'Live Web' },
+    statusClass: 'status-online',
+    actionText: { zh: '立即出擊遊玩', en: 'Play Now' },
+    shortDesc: {
+      zh: '致敬經典街機的純靜態直向彈幕空戰遊戲！支援子彈時間、專屬大招、4 架戰機與 5 大關卡。',
+      en: 'Arcade-inspired vertical bullet-hell shooter in pure HTML5 Canvas with bullet time, ultimates, 4 fighters, and 5 stages.'
+    },
+    longDesc: {
+      zh: '致敬經典街機射擊體驗的純靜態輕量直向彈幕空戰遊戲（HTML5 Canvas + Web Audio 街機 FM 音效 + 輕量 WebP 美術資產）。提供簡單／普通／困難三種難度與 Loop 2 EX 高難度挑戰，搭載疾風、雷霆、蒼月、櫻華等專屬戰機與駕駛員，支援擦彈充能子彈時間、雙擊或快捷鍵發動華麗大招、機庫永久強化與 20 張駕駛員休假福利圖鑑，瀏覽器即開即玩！',
+      en: 'Lightweight vertical bullet-hell arcade shooter built with HTML5 Canvas, Web Audio FM synth SFX, and optimized WebP art. Features Easy/Normal/Hard modes plus Loop 2 EX, 4 distinct fighters & pilots (Hayate, Raiden, Sougetsu, Ouka), graze-charged bullet time, signature ultimates, permanent hangar upgrades, and 20 unlockable pilot vacation CGs—instant play in any browser.'
+    },
+    techStack: ['HTML5 2D Canvas', 'Web Audio FM Synth', 'Cloudflare Pages', 'Zero Build Vanilla JS'],
+    highlights: {
+      zh: [
+        '4 架專屬戰機 × 駕駛員與華麗大招',
+        '5 大主題關卡 BOSS 與 Loop 2 EX 挑戰',
+        '擦彈（Graze）回充子彈時間與機庫永久強化',
+        '支援滑鼠／觸控拖曳與鍵盤操作，免安裝即開即玩'
+      ],
+      en: [
+        '4 unique fighters & pilots with signature ultimates',
+        '5 themed stages, boss phases & Loop 2 EX mode',
+        'Graze-charged bullet time & permanent hangar upgrades',
+        'Mouse, touch & keyboard controls—no install required'
+      ]
+    },
+    privacyBadge: { zh: '免安裝 • 瀏覽器即開即玩', en: 'No Install • Play in Browser' }
   }
 ];
 

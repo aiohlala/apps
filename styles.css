@@ -354,6 +354,7 @@ img {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+  gap: 16px;
   margin-bottom: 20px;
 }
 
@@ -372,37 +373,143 @@ img {
   letter-spacing: -0.02em;
 }
 
+.section-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.swipe-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-tag);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.swipe-hint-pill svg {
+  color: var(--primary-accent);
+  flex-shrink: 0;
+}
+
 .carousel-nav-btns {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .carousel-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   box-shadow: var(--shadow-sm);
+  touch-action: manipulation;
   transition: all var(--transition-fast);
 }
 
-.carousel-btn:hover {
+.carousel-btn:hover:not(:disabled) {
   background: var(--bg-surface-elevated);
   border-color: var(--border-hover);
   color: var(--text-primary);
   transform: translateY(-1px);
 }
 
+.carousel-btn:focus-visible,
+.swipe-edge-btn:focus-visible,
+.carousel-marker-btn:focus-visible,
+.swipe-deck-container:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
 /* ==========================================================================
-   Swipe Deck (Horizontal Swipe Carousel) - Optimized for Mobile & Fast Launch
+   Swipe Deck (Horizontal Swipe Carousel) - Optimized for Mouse Drag & Touch
    ========================================================================== */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .swipe-deck-section {
   padding-bottom: 44px;
+}
+
+.swipe-deck-stage {
+  position: relative;
+}
+
+.swipe-edge-controls {
+  position: absolute;
+  inset: 0 -10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.swipe-edge-btn {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-hover);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  touch-action: manipulation;
+  opacity: 0.92;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.swipe-edge-btn:hover:not(:disabled) {
+  background: var(--bg-surface-elevated);
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.swipe-edge-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.swipe-edge-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
 }
 
 .swipe-deck-container {
@@ -410,14 +517,130 @@ img {
   gap: 16px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 8px 4px 20px;
+  padding: 10px 6px 18px;
   scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  cursor: grab;
+  border-radius: var(--radius-lg);
+
+  /* Scrollability affordance edge fades */
+  --fade-size: 2.5rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  scroll-padding-inline: var(--fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+  animation: reveal-fade-start linear both, hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  transition: --fade-start 0.2s, --fade-end 0.2s;
+}
+
+.swipe-deck-container.more-start {
+  --fade-start: var(--fade-size);
+}
+
+.swipe-deck-container.more-end {
+  --fade-end: var(--fade-size);
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-deck-container {
+    scroll-behavior: smooth;
+  }
+}
+
+.swipe-deck-container.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.swipe-deck-container.is-dragging .swipe-card {
+  transition: none;
+}
+
+.swipe-deck-container.is-dragging .swipe-card:hover {
+  transform: none;
 }
 
 .swipe-deck-container::-webkit-scrollbar {
   display: none;
+}
+
+.carousel-markers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.carousel-marker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 8px 4px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--transition-fast);
+}
+
+.carousel-marker-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--border-hover);
+  transition: width var(--transition-normal), background-color var(--transition-fast), opacity var(--transition-fast);
+  opacity: 0.7;
+}
+
+.carousel-marker-btn:hover .carousel-marker-dot {
+  opacity: 1;
+  background: var(--text-secondary);
+}
+
+.carousel-marker-btn[aria-current="true"] .carousel-marker-dot {
+  width: 24px;
+  background: var(--primary-accent);
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .swipe-card {
@@ -1019,6 +1242,20 @@ img {
 
   .carousel-nav-btns {
     display: none; /* Mobile uses natural finger swipe gesture */
+  }
+
+  .swipe-edge-controls {
+    display: none;
+  }
+
+  .swipe-deck-container {
+    --fade-size: 1.5rem;
+    cursor: default;
+  }
+
+  .swipe-hint-pill {
+    font-size: 0.7rem;
+    padding: 3px 8px;
   }
 
   .app-count-badge {
