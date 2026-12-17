@@ -474,7 +474,7 @@ const APPS_DATA = [
     title: { zh: '蒼穹之翼 Aero Valkyrie', en: 'Aero Valkyrie' },
     category: 'games',
     categoryName: { zh: '遊戲娛樂', en: 'Games' },
-    badge: { zh: '直向彈幕射擊 • 4 戰機與駕駛員', en: 'Vertical Shmup • 4 Fighters & Pilots' },
+    badge: { zh: '直向彈幕射擊 • 多架戰機與駕駛員', en: 'Vertical Shmup • Multiple Fighters & Pilots' },
     iconText: 'AERO',
     iconImage: 'assets/images/aero-valkyrie-icon.png',
     iconEmoji: '✈️',
@@ -486,26 +486,26 @@ const APPS_DATA = [
     statusClass: 'status-online',
     actionText: { zh: '立即出擊遊玩', en: 'Play Now' },
     shortDesc: {
-      zh: '致敬經典街機的純靜態直向彈幕空戰遊戲！支援子彈時間、專屬大招、4 架戰機與 5 大關卡。',
-      en: 'Arcade-inspired vertical bullet-hell shooter in pure HTML5 Canvas with bullet time, ultimates, 4 fighters, and 5 stages.'
+      zh: '致敬經典街機的純靜態直向彈幕空戰遊戲！支援子彈時間、專屬大招、多架戰機與多重關卡挑戰。',
+      en: 'Arcade-inspired vertical bullet-hell shooter in pure HTML5 Canvas with bullet time, ultimates, multiple fighters, and multi-stage challenges.'
     },
     longDesc: {
-      zh: '致敬經典街機射擊體驗的純靜態輕量直向彈幕空戰遊戲（HTML5 Canvas + Web Audio 街機 FM 音效 + 輕量 WebP 美術資產）。提供簡單／普通／困難三種難度與 Loop 2 EX 高難度挑戰，搭載疾風、雷霆、蒼月、櫻華等專屬戰機與駕駛員，支援擦彈充能子彈時間、雙擊或快捷鍵發動華麗大招、機庫永久強化與 20 張駕駛員休假福利圖鑑，瀏覽器即開即玩！',
-      en: 'Lightweight vertical bullet-hell arcade shooter built with HTML5 Canvas, Web Audio FM synth SFX, and optimized WebP art. Features Easy/Normal/Hard modes plus Loop 2 EX, 4 distinct fighters & pilots (Hayate, Raiden, Sougetsu, Ouka), graze-charged bullet time, signature ultimates, permanent hangar upgrades, and 20 unlockable pilot vacation CGs—instant play in any browser.'
+      zh: '致敬經典街機射擊體驗的純靜態輕量直向彈幕空戰遊戲（HTML5 Canvas + Web Audio 街機 FM 音效 + 輕量 WebP 美術資產）。提供多種難度與 EX 高難度輪次挑戰，搭載多位風格各異的專屬戰機與駕駛員，支援擦彈充能子彈時間、雙擊或快捷鍵發動華麗大招、機庫永久強化與眾多駕駛員休假福利圖鑑，瀏覽器即開即玩！',
+      en: 'Lightweight vertical bullet-hell arcade shooter built with HTML5 Canvas, Web Audio FM synth SFX, and optimized WebP art. Features multiple difficulty modes and EX loop challenges, a roster of distinct fighters & pilots, graze-charged bullet time, signature ultimates, permanent hangar upgrades, and a rich collection of unlockable pilot vacation CGs—instant play in any browser.'
     },
     techStack: ['HTML5 2D Canvas', 'Web Audio FM Synth', 'Cloudflare Pages', 'Zero Build Vanilla JS'],
     highlights: {
       zh: [
-        '4 架專屬戰機 × 駕駛員與華麗大招',
-        '5 大主題關卡 BOSS 與 Loop 2 EX 挑戰',
+        '多架專屬戰機 × 駕駛員與華麗大招',
+        '多重主題關卡 BOSS 與 EX 輪次挑戰',
         '擦彈（Graze）回充子彈時間與機庫永久強化',
-        '支援滑鼠／觸控拖曳與鍵盤操作，免安裝即開即玩'
+        '眾多駕駛員休假福利圖鑑與跨平台直覺操作'
       ],
       en: [
-        '4 unique fighters & pilots with signature ultimates',
-        '5 themed stages, boss phases & Loop 2 EX mode',
+        'Multiple unique fighters & pilots with signature ultimates',
+        'Multi-stage themed bosses & EX loop challenges',
         'Graze-charged bullet time & permanent hangar upgrades',
-        'Mouse, touch & keyboard controls—no install required'
+        'Rich unlockable pilot vacation CGs & cross-platform controls'
       ]
     },
     privacyBadge: { zh: '免安裝 • 瀏覽器即開即玩', en: 'No Install • Play in Browser' }
