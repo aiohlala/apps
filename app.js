@@ -88,6 +88,51 @@ const I18N = {
 
 const APPS_DATA = [
   {
+    id: 'mine',
+    title: { zh: 'MINE 檔案管理程式', en: 'MINE File Manager' },
+    category: 'tools',
+    categoryName: { zh: '實用工具', en: 'Utilities' },
+    badge: { zh: '多視窗手勢 • 內建修圖剪輯', en: 'Multi-Window • Crop & Trim' },
+    iconText: 'MINE',
+    iconImage: 'assets/images/mine-icon.png',
+    iconEmoji: '🗂️',
+    previewImage: 'assets/images/mine.png',
+    gradient: 'linear-gradient(135deg, #0284C7 0%, #06B6D4 100%)',
+    url: 'https://mine-x.pages.dev/',
+    status: 'online',
+    statusText: { zh: '官網發布中', en: 'Live Showcase' },
+    statusClass: 'status-online',
+    actionText: { zh: '前往官網與下載', en: 'Visit Website & Download' },
+    shortDesc: {
+      zh: '僅約 3.2～3.4 MB 的純 Rust 新世代多視窗檔案總管。支援超多視窗自由排列、滑鼠右鍵手勢、預覽區即時圖片裁切／塗抹抹除／克隆圖章、HEIC 批次轉檔及影片快速剪輯與 A-B 循環。',
+      en: 'Ultra-lightweight (~3.2–3.4 MB) pure-Rust multi-window file explorer with right-click gestures, live preview image crop/inpaint/clone stamp, batch HEIC conversion, and lossless video trim & A-B loop.'
+    },
+    longDesc: {
+      zh: '以現代純 Rust 記憶體安全架構與 GPU 硬體加速渲染打造的新世代全能檔案管理與輕量多媒體工作台，單一綠色免安裝程式僅約 3.2～3.4 MB。支援無限制開啟子視窗，一鍵切換左右並排、上下並排、智慧網格、重疊層疊與自由拖放八方向縮放，搭配可自訂的滑鼠右鍵手勢軌跡、滾輪瞬跳首尾與跨視窗拖曳搬移，多資料夾同步整理效率倍增。右側預覽窗格更直接整合實用的即時編修能力：看圖時可進行互動式裁切（多比例預設）、塗抹標記智慧抹除（Telea 演算法）與柔邊克隆圖章修補，另存前還可自由調整 JPG 壓縮率與尺寸縮放比例；同時支援 iPhone HEIC 零卡頓預覽及單選／批次轉存 JPG/PNG。預覽影片時則會自動顯示原始解析度，並提供重複播放、A-B 區間循環、無損快速秒剪（亦支援精準重編）以及一鍵另存目前影格。完整適配 Windows 10/11（含手機 USB MTP 直連與原生「打開檔案的應用程式」選單）、macOS (Apple Silicon) 與 Linux。',
+      en: 'A next-generation all-in-one multi-window file explorer and lightweight media workbench built in pure Rust with GPU acceleration in a tiny ~3.2–3.4 MB portable footprint. Open unlimited child windows with instant Side-by-Side, Stacked, Smart Grid, Cascade, and Free Drag/8-way resize layouts, paired with customizable right-click mouse gestures and cross-pane drag-and-drop. Its built-in sandboxed Preview Pane goes far beyond browsing: interactively crop images with aspect presets, remove watermarks or blemishes via Brush Mask Telea inpainting and feathered Clone Stamp, configure JPEG quality and resize scale before saving, and batch-convert Apple HEIC/HEIF photos to JPG or PNG. For video assets, MINE displays original resolution and offers native hardware playback, full Loop / A-B segment repeat, instant lossless clip trimming (or accurate re-encode), and one-click Save Current Frame snapshots. Fully native across Windows 10/11 (including USB MTP phone browsing & native Open With menus), macOS Apple Silicon, and Linux.'
+    },
+    techStack: ['Rust 2021 (~3.4MB)', 'Unlimited MDI & Gestures', 'Inpaint & Clone Stamp', 'Image Crop & HEIC Batch', 'Video Trim & A-B Loop', 'Win / macOS / Linux'],
+    highlights: {
+      zh: [
+        '超多視窗自由排列（並排／網格／層疊／自由縮放）＋可自訂滑鼠手勢',
+        '預覽窗格即時圖片裁切、塗抹標記智慧抹除、克隆圖章與壓縮／縮放存檔',
+        'iPhone HEIC 縮圖預覽＋右鍵單選／批次轉存 JPG／高壓縮 PNG',
+        '影片預覽顯示原始解析度、重複／A-B 循環、秒級無損剪輯與另存影格',
+        '多核心平行檢索（支援內文搜尋）＋ Windows 手機 USB (MTP)／SMB 整合',
+        '約 3.2～3.4 MB 綠色免安裝，支援 Windows 10/11、macOS 與 Linux'
+      ],
+      en: [
+        'Unlimited multi-window layouts (Tile/Grid/Cascade/Free) & mouse gestures',
+        'Preview image Crop, Brush Inpaint Erase, Clone Stamp & Quality/Scale export',
+        'Native HEIC preview & right-click single/batch convert to JPG/PNG',
+        'Video native resolution, Loop / A-B repeat, lossless clip trim & Save Frame',
+        'Multi-core search + Windows USB phone (MTP) & SMB network share integration',
+        '~3.2–3.4 MB zero-bloat portable binary for Windows, macOS & Linux'
+      ]
+    },
+    privacyBadge: { zh: '100% 本機離線運算與檔案管理 • 零外部雲端傳輸', en: '100% Offline On-Device Processing • Zero Cloud Upload' }
+  },
+  {
     id: 'send2me',
     title: { zh: '跨平台互傳Send2Me', en: 'Send2Me P2P Transfer' },
     category: 'tools',
@@ -148,6 +193,51 @@ const APPS_DATA = [
       en: ['Precision AI portrait cutout in ms', 'Multi-color ID photo backgrounds', 'Inpaint brush & skin tone blend', '100% local processing, zero upload']
     },
     privacyBadge: { zh: '100% 瀏覽器本機運算 • 零上傳', en: '100% On-Device WASM • Zero Upload' }
+  },
+  {
+    id: 'cyberzero',
+    title: { zh: 'CyberZero 輕量辦公文件器', en: 'CyberZero Office & PDF Suite' },
+    category: 'tools',
+    categoryName: { zh: '實用工具', en: 'Utilities' },
+    badge: { zh: '免付費 Office • 多分頁並排', en: 'Zero Paywall • Split View' },
+    iconText: 'CZ',
+    iconImage: 'assets/images/cyberzero-icon.png',
+    iconEmoji: '⚡',
+    previewImage: 'assets/images/cyberzero.png',
+    gradient: 'linear-gradient(135deg, #00F0FF 0%, #7C3AED 55%, #FF2A85 100%)',
+    url: 'https://aiohlala.github.io/CyberZero-Zone/',
+    status: 'online',
+    statusText: { zh: '官網發布中', en: 'Live Showcase' },
+    statusClass: 'status-online',
+    actionText: { zh: '前往官網與下載', en: 'Visit Website & Download' },
+    shortDesc: {
+      zh: '跨 Windows 與 macOS 的超輕量綠色免安裝程式。免買付費 Office，輕鬆開啟與編修 Word、Excel、PowerPoint 與 PDF，支援 PDF 解除密碼另存、精準簽名與多重畫面並排顯示。',
+      en: 'Ultra-lightweight portable viewer & editor for Windows and macOS. Open and edit Word, Excel, PowerPoint, and PDF without paid Office, with PDF password removal, precision signing, and split view.'
+    },
+    longDesc: {
+      zh: '專為沒安裝付費版 Office 的電腦打造，設為預設開啟程式後，雙擊文件就能秒開閱讀與修改，徹底告別惱人的 Office 付費彈窗！單一軟體即可同時處理 Word、Excel、PowerPoint 與 PDF 四大常用檔案，支援直接編輯文字與表格、公式自動計算、免印表機一鍵匯出 PDF、在 PDF 上精準點選位置放上手寫簽名或印章，以及開啟加密 PDF 後一鍵「解除密碼並另存無密碼版」方便日後歸檔。更內建獨立多分頁與「左右並排 / 上下並排 / 四格網格」分割畫面，讓您一邊看合約一邊核對報表。體積僅約 3 MB、免安裝拷貝到隨身碟即可使用，並提供經典、夜幕藍、賽博龐克三種介面風格自由切換，支援 Windows 10/11 與 macOS。',
+      en: 'Built for computers without paid Microsoft Office—set it as your default viewer to open and edit documents instantly with zero paywall popups. Handles Word, Excel, PowerPoint, and PDF all in one lightweight (~3 MB) portable app. Edit documents and spreadsheets with automatic formula calculation, export directly to PDF, place handwritten signatures or stamps precisely anywhere on a PDF, and unlock password-protected PDFs to save clean password-free copies. Includes multi-tab browsing and side-by-side / vertical / 4-way split-screen views, plus Classic, Midnight Blue, and Cyberpunk themes across Windows 10/11 and macOS.'
+    },
+    techStack: ['Windows 10/11', 'macOS', '綠色免安裝', 'Word / Excel / PPT / PDF', '多重畫面並排', 'PDF 簽名與去密碼'],
+    highlights: {
+      zh: [
+        '開啟並編修 Word、Excel、PowerPoint 與 PDF 檔案',
+        '開啟加密 PDF 自動詢問密碼，支援一鍵解除密碼另存無密碼版',
+        'PDF 精準點選位置手寫簽名、蓋章與一鍵轉檔',
+        '獨立多分頁與左右／上下／四格多重畫面並排顯示',
+        '免安裝綠色輕量版（約 3 MB），支援 Windows 與 macOS',
+        '內建經典、夜幕藍、賽博龐克三種介面主題切換'
+      ],
+      en: [
+        'Open & edit Word, Excel, PowerPoint, and PDF files',
+        'Unlock encrypted PDFs & save clean password-free copies',
+        'Precision PDF signature placement, stamps & conversion',
+        'Multi-tab workspace with side-by-side & 4-way split view',
+        'Ultra-lightweight portable (~3 MB) for Windows & macOS',
+        'Switchable Classic, Midnight Blue, and Cyberpunk themes'
+      ]
+    },
+    privacyBadge: { zh: '100% 離線本機運作 • 零付費蓋板與廣告', en: '100% Offline • Zero Paywall & Ads' }
   },
   {
     id: 'watermark-remover',
@@ -333,96 +423,6 @@ const APPS_DATA = [
       en: ['One-tap permanent password removal', '100% strictly offline, zero data upload', 'Ultra-lean 4MB footprint, instant launch', 'Full 10-language support & Morandi UI']
     },
     privacyBadge: { zh: '100% 離線本機處理 • 零數據上傳', en: '100% On-Device • Zero Cloud Upload' }
-  },
-  {
-    id: 'mine',
-    title: { zh: 'MINE 檔案管理程式', en: 'MINE File Manager' },
-    category: 'tools',
-    categoryName: { zh: '實用工具', en: 'Utilities' },
-    badge: { zh: '多視窗手勢 • 內建修圖剪輯', en: 'Multi-Window • Crop & Trim' },
-    iconText: 'MINE',
-    iconImage: 'assets/images/mine-icon.png',
-    iconEmoji: '🗂️',
-    previewImage: 'assets/images/mine.png',
-    gradient: 'linear-gradient(135deg, #0284C7 0%, #06B6D4 100%)',
-    url: 'https://mine-x.pages.dev/',
-    status: 'online',
-    statusText: { zh: '官網發布中', en: 'Live Showcase' },
-    statusClass: 'status-online',
-    actionText: { zh: '前往官網與下載', en: 'Visit Website & Download' },
-    shortDesc: {
-      zh: '僅約 3.2～3.4 MB 的純 Rust 新世代多視窗檔案總管。支援超多視窗自由排列、滑鼠右鍵手勢、預覽區即時圖片裁切／塗抹抹除／克隆圖章、HEIC 批次轉檔及影片快速剪輯與 A-B 循環。',
-      en: 'Ultra-lightweight (~3.2–3.4 MB) pure-Rust multi-window file explorer with right-click gestures, live preview image crop/inpaint/clone stamp, batch HEIC conversion, and lossless video trim & A-B loop.'
-    },
-    longDesc: {
-      zh: '以現代純 Rust 記憶體安全架構與 GPU 硬體加速渲染打造的新世代全能檔案管理與輕量多媒體工作台，單一綠色免安裝程式僅約 3.2～3.4 MB。支援無限制開啟子視窗，一鍵切換左右並排、上下並排、智慧網格、重疊層疊與自由拖放八方向縮放，搭配可自訂的滑鼠右鍵手勢軌跡、滾輪瞬跳首尾與跨視窗拖曳搬移，多資料夾同步整理效率倍增。右側預覽窗格更直接整合實用的即時編修能力：看圖時可進行互動式裁切（多比例預設）、塗抹標記智慧抹除（Telea 演算法）與柔邊克隆圖章修補，另存前還可自由調整 JPG 壓縮率與尺寸縮放比例；同時支援 iPhone HEIC 零卡頓預覽及單選／批次轉存 JPG/PNG。預覽影片時則會自動顯示原始解析度，並提供重複播放、A-B 區間循環、無損快速秒剪（亦支援精準重編）以及一鍵另存目前影格。完整適配 Windows 10/11（含手機 USB MTP 直連與原生「打開檔案的應用程式」選單）、macOS (Apple Silicon) 與 Linux。',
-      en: 'A next-generation all-in-one multi-window file explorer and lightweight media workbench built in pure Rust with GPU acceleration in a tiny ~3.2–3.4 MB portable footprint. Open unlimited child windows with instant Side-by-Side, Stacked, Smart Grid, Cascade, and Free Drag/8-way resize layouts, paired with customizable right-click mouse gestures and cross-pane drag-and-drop. Its built-in sandboxed Preview Pane goes far beyond browsing: interactively crop images with aspect presets, remove watermarks or blemishes via Brush Mask Telea inpainting and feathered Clone Stamp, configure JPEG quality and resize scale before saving, and batch-convert Apple HEIC/HEIF photos to JPG or PNG. For video assets, MINE displays original resolution and offers native hardware playback, full Loop / A-B segment repeat, instant lossless clip trimming (or accurate re-encode), and one-click Save Current Frame snapshots. Fully native across Windows 10/11 (including USB MTP phone browsing & native Open With menus), macOS Apple Silicon, and Linux.'
-    },
-    techStack: ['Rust 2021 (~3.4MB)', 'Unlimited MDI & Gestures', 'Inpaint & Clone Stamp', 'Image Crop & HEIC Batch', 'Video Trim & A-B Loop', 'Win / macOS / Linux'],
-    highlights: {
-      zh: [
-        '超多視窗自由排列（並排／網格／層疊／自由縮放）＋可自訂滑鼠手勢',
-        '預覽窗格即時圖片裁切、塗抹標記智慧抹除、克隆圖章與壓縮／縮放存檔',
-        'iPhone HEIC 縮圖預覽＋右鍵單選／批次轉存 JPG／高壓縮 PNG',
-        '影片預覽顯示原始解析度、重複／A-B 循環、秒級無損剪輯與另存影格',
-        '多核心平行檢索（支援內文搜尋）＋ Windows 手機 USB (MTP)／SMB 整合',
-        '約 3.2～3.4 MB 綠色免安裝，支援 Windows 10/11、macOS 與 Linux'
-      ],
-      en: [
-        'Unlimited multi-window layouts (Tile/Grid/Cascade/Free) & mouse gestures',
-        'Preview image Crop, Brush Inpaint Erase, Clone Stamp & Quality/Scale export',
-        'Native HEIC preview & right-click single/batch convert to JPG/PNG',
-        'Video native resolution, Loop / A-B repeat, lossless clip trim & Save Frame',
-        'Multi-core search + Windows USB phone (MTP) & SMB network share integration',
-        '~3.2–3.4 MB zero-bloat portable binary for Windows, macOS & Linux'
-      ]
-    },
-    privacyBadge: { zh: '100% 本機離線運算與檔案管理 • 零外部雲端傳輸', en: '100% Offline On-Device Processing • Zero Cloud Upload' }
-  },
-  {
-    id: 'cyberzero',
-    title: { zh: 'CyberZero 輕量辦公文件器', en: 'CyberZero Office & PDF Suite' },
-    category: 'tools',
-    categoryName: { zh: '實用工具', en: 'Utilities' },
-    badge: { zh: '免付費 Office • 多分頁並排', en: 'Zero Paywall • Split View' },
-    iconText: 'CZ',
-    iconImage: 'assets/images/cyberzero-icon.png',
-    iconEmoji: '⚡',
-    previewImage: 'assets/images/cyberzero.png',
-    gradient: 'linear-gradient(135deg, #00F0FF 0%, #7C3AED 55%, #FF2A85 100%)',
-    url: 'https://aiohlala.github.io/CyberZero-Zone/',
-    status: 'online',
-    statusText: { zh: '官網發布中', en: 'Live Showcase' },
-    statusClass: 'status-online',
-    actionText: { zh: '前往官網與下載', en: 'Visit Website & Download' },
-    shortDesc: {
-      zh: '跨 Windows 與 macOS 的超輕量綠色免安裝程式。免買付費 Office，輕鬆開啟與編修 Word、Excel、PowerPoint 與 PDF，支援 PDF 解除密碼另存、精準簽名與多重畫面並排顯示。',
-      en: 'Ultra-lightweight portable viewer & editor for Windows and macOS. Open and edit Word, Excel, PowerPoint, and PDF without paid Office, with PDF password removal, precision signing, and split view.'
-    },
-    longDesc: {
-      zh: '專為沒安裝付費版 Office 的電腦打造，設為預設開啟程式後，雙擊文件就能秒開閱讀與修改，徹底告別惱人的 Office 付費彈窗！單一軟體即可同時處理 Word、Excel、PowerPoint 與 PDF 四大常用檔案，支援直接編輯文字與表格、公式自動計算、免印表機一鍵匯出 PDF、在 PDF 上精準點選位置放上手寫簽名或印章，以及開啟加密 PDF 後一鍵「解除密碼並另存無密碼版」方便日後歸檔。更內建獨立多分頁與「左右並排 / 上下並排 / 四格網格」分割畫面，讓您一邊看合約一邊核對報表。體積僅約 3 MB、免安裝拷貝到隨身碟即可使用，並提供經典、夜幕藍、賽博龐克三種介面風格自由切換，支援 Windows 10/11 與 macOS。',
-      en: 'Built for computers without paid Microsoft Office—set it as your default viewer to open and edit documents instantly with zero paywall popups. Handles Word, Excel, PowerPoint, and PDF all in one lightweight (~3 MB) portable app. Edit documents and spreadsheets with automatic formula calculation, export directly to PDF, place handwritten signatures or stamps precisely anywhere on a PDF, and unlock password-protected PDFs to save clean password-free copies. Includes multi-tab browsing and side-by-side / vertical / 4-way split-screen views, plus Classic, Midnight Blue, and Cyberpunk themes across Windows 10/11 and macOS.'
-    },
-    techStack: ['Windows 10/11', 'macOS', '綠色免安裝', 'Word / Excel / PPT / PDF', '多重畫面並排', 'PDF 簽名與去密碼'],
-    highlights: {
-      zh: [
-        '開啟並編修 Word、Excel、PowerPoint 與 PDF 檔案',
-        '開啟加密 PDF 自動詢問密碼，支援一鍵解除密碼另存無密碼版',
-        'PDF 精準點選位置手寫簽名、蓋章與一鍵轉檔',
-        '獨立多分頁與左右／上下／四格多重畫面並排顯示',
-        '免安裝綠色輕量版（約 3 MB），支援 Windows 與 macOS',
-        '內建經典、夜幕藍、賽博龐克三種介面主題切換'
-      ],
-      en: [
-        'Open & edit Word, Excel, PowerPoint, and PDF files',
-        'Unlock encrypted PDFs & save clean password-free copies',
-        'Precision PDF signature placement, stamps & conversion',
-        'Multi-tab workspace with side-by-side & 4-way split view',
-        'Ultra-lightweight portable (~3 MB) for Windows & macOS',
-        'Switchable Classic, Midnight Blue, and Cyberpunk themes'
-      ]
-    },
-    privacyBadge: { zh: '100% 離線本機運作 • 零付費蓋板與廣告', en: '100% Offline • Zero Paywall & Ads' }
   },
   {
     id: 'sidescreen',
