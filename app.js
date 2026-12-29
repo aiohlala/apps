@@ -509,6 +509,49 @@ const APPS_DATA = [
       ]
     },
     privacyBadge: { zh: '免安裝 • 瀏覽器即開即玩', en: 'No Install • Play in Browser' }
+  },
+  {
+    id: 'live-studio',
+    title: { zh: 'Live Studio', en: '2D3D Live Studio' },
+    category: 'ai',
+    categoryName: { zh: 'AI & 影像', en: 'AI & Imaging' },
+    badge: { zh: 'Live2D • MMD 3D • 桌面小程式', en: 'Live2D • MMD 3D • Desktop Pet' },
+    iconText: '2D3D',
+    iconImage: 'assets/images/live-studio-icon.png',
+    iconEmoji: '✨',
+    previewImage: 'assets/images/live-studio.jpg',
+    gradient: 'linear-gradient(135deg, #8B5CF6 0%, #38BDF8 55%, #F472B6 100%)',
+    url: 'https://2d3dmodel.pages.dev/',
+    status: 'online',
+    statusText: { zh: '專案官網', en: 'Live Showcase' },
+    statusClass: 'status-online',
+    actionText: { zh: '前往專案官網', en: 'Visit Website' },
+    shortDesc: {
+      zh: '把平面角色做成類 Live2D 動態、支援分層 PSD、離線語音嘴型同步、MMD 3D 劇院與 2D 轉 3D 工作流，並一鍵常駐成透明點擊穿透的桌面小程式。',
+      en: 'Turn 2D character art into Live2D-style animation, layered PSD, offline lip-sync, MMD 3D theater, 2D-to-3D workflow, and click-through desktop pets.'
+    },
+    longDesc: {
+      zh: '跨平台桌面角色工坊（macOS Apple Silicon / Electron）。匯入單張 PNG／JPG 或分層 PSD，透過 12 點全身錨點、智慧去背編輯器、See-Through AI 23 層 PSD 與離線語音嘴型同步讓角色馬上活起來；內建 MMD 3D 劇院（.pmx／.pmd／.vmd／.glb／.vrm）與 2D → 3D 轉換工坊，可一鍵投放到桌面成為透明背景、點擊穿透的常駐小程式，或匯出 60fps 動畫影片。',
+      en: 'Desktop character workshop for macOS (Apple Silicon) built with Electron, React, and Three.js. Import PNG/JPG or layered PSD files with 12-point full-body anchors, fine cutout editor, See-Through AI 23-layer PSD support, and offline voice lip-sync. Includes an MMD 3D Theater (.pmx/.pmd/.vmd/.glb/.vrm), a 2D-to-3D workflow with Google Colab GPU & Blender MMD export, and one-click transparent click-through desktop pets.'
+    },
+    techStack: ['Electron', 'React', 'Three.js', 'ag-psd (本機)', 'MMD / VMD / PMX', 'Google Colab GPU'],
+    highlights: {
+      zh: [
+        '2D Live 編輯器：12 點全身錨點、眨眼呼吸與物理頭髮飄動',
+        '支援 See-Through AI 23 層 PSD 與精細去背編輯器',
+        '透明點擊穿透桌面小程式（桌寵模式）與離線語音嘴型同步',
+        'MMD 3D 劇院、簡易關鍵影格時間軸與 60fps .webm 錄影匯出',
+        '2D → 3D 離線實心建模、Colab GPU 串接與 Blender 轉 .pmx 腳本'
+      ],
+      en: [
+        '2D Live Editor with 12-point anchors, blinking, breathing & hair physics',
+        'See-Through AI 23-layer PSD support & fine cutout editor',
+        'Transparent click-through desktop pet mode with offline lip-sync',
+        'MMD 3D Theater, keyframe timeline & 60fps .webm recording export',
+        'Offline 2D-to-3D modeling, Colab GPU integration & Blender .pmx script'
+      ]
+    },
+    privacyBadge: { zh: '核心處理 100% 本機離線 • 素材不上傳', en: '100% Local Offline Core • Zero Upload' }
   }
 ];
 
